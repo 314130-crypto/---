@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>泰興樂掌中藝術團 - 數位學習網</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- 引入 EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Zhi+Mang+Xing&family=Ma+Shan+Zheng&family=Noto+Sans+TC:wght@500;700&family=Gaegu:wght@400;700&display=swap');
+
+        :root {
+            --txl-red: #d00000;
+            --txl-gold: #ffb703;
+            --txl-cream: #fffcf2;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', 'Gaegu', sans-serif;
+            background-color: var(--txl-cream);
+            color: #333;
+            scroll-behavior: smooth;
+        }
+
+        .cute-font { font-family: 'Gaegu', 'Noto Sans TC', cursive; }
+        .title-font { font-family: 'Zhi+Mang+Xing', 'Ma Shan Zheng', cursive; }
+
+        /* 泰興樂專屬劇場氛圍 */
+        .theatre-banner {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1534353436294-0dbd4bdac845?auto=format&fit=crop&q=80&w=1200') center/cover;
+            height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 10px solid var(--txl-red);
+            border-radius: 0 0 80px 80px;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 40px;
+            border: 2px solid #eee;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--txl-red);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+        }
+
+        .role-img-frame {
+            width: 180px;
+            height: 180px;
+            background: #fff;
+            border-radius: 50px;
+            margin: 0 auto 1.5rem;
+            border: 4px dashed var(--txl-gold);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .role-img-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .quiz-box {
+            background: white;
+            border-radius: 40px;
+            border: 8px solid var(--txl-gold);
+        }
+
+        .btn-primary {
+            background-color: var(--txl-red);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 導覽列 -->
+    <nav class="bg-red-700 text-white m-4 rounded-full sticky top-4 z-50 shadow-xl px-8 py-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <span class="text-2xl">🏮</span>
+                <h1 class="text-2xl font-bold title-font">泰興樂掌中藝術團</h1>
+            </div>
+            <div class="hidden md:flex space-x-8 text-sm font-bold items-center">
+                <a href="#about" class="hover:text-yellow-300 transition">關於劇團</a>
+                <a href="#vision" class="hover:text-yellow-300 transition">年輕化專案</a>
+                <a href="#roles" class="hover:text-yellow-300 transition">靈魂戲偶</a>
+                <a href="#quiz" class="bg-yellow-400 text-red-900 px-6 py-2 rounded-full hover:bg-white transition">文化挑戰賽</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄區 -->
+    <header class="theatre-banner text-center text-white px-4">
+        <div class="animate__animated animate__fadeInUp">
+            <p class="text-yellow-400 font-bold tracking-widest mb-2 cute-font text-2xl">來自桃園龜山的藝術瑰寶</p>
+            <h2 class="text-5xl md:text-8xl mb-6 title-font drop-shadow-lg">布可思議 · 人生如戲</h2>
+            <p class="text-lg md:text-2xl max-w-2xl mx-auto font-medium opacity-90">
+                傳承傳統文化，融入現代創意。跟著「泰興樂」一起探索掌中世界的無限可能！
+            </p>
+        </div>
+    </header>
+
+    <!-- 劇團介紹 -->
+    <section id="about" class="container mx-auto py-20 px-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <h3 class="text-4xl font-bold text-red-700 cute-font">認識泰興樂</h3>
+                <div class="h-1 w-20 bg-yellow-400 rounded-full"></div>
+                <p class="text-xl text-gray-600 leading-relaxed">
+                    「泰興樂掌中藝術團」紮根於桃園龜山，是一個充滿生命力的布袋戲團。我們不只在戲台上演出，更致力於推廣布袋戲文化，讓更多孩子與年輕人愛上這門掌中藝術。
+                </p>
+                <div class="flex gap-4">
+                    <div class="info-card p-4 flex-1 text-center">
+                        <span class="text-3xl block mb-2">📍</span>
+                        <span class="font-bold">桃園市龜山區</span>
+                    </div>
+                    <div class="info-card p-4 flex-1 text-center">
+                        <span class="text-3xl block mb-2">🎭</span>
+                        <span class="font-bold">傳統與創新</span>
+                    </div>
+                    <div class="info-card p-4 flex-1 text-center">
+                        <span class="text-3xl block mb-2">📖</span>
+                        <span class="font-bold">專案繪本合作</span>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white p-4 rounded-[60px] shadow-2xl rotate-3 transition hover:rotate-0">
+                <img src="https://images.unsplash.com/photo-1599708153386-62bf3f03662d?auto=format&fit=crop&q=80&w=800" class="rounded-[50px]" alt="演出劇照">
+            </div>
+        </div>
+    </section>
+
+    <!-- 年輕化專案 -->
+    <section id="vision" class="bg-red-50 py-20">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="text-4xl font-bold text-red-700 mb-12 cute-font">年輕化專案：布可思議</h3>
+            <div class="max-w-4xl mx-auto bg-white p-12 rounded-[50px] shadow-sm">
+                <p class="text-xl text-gray-700 mb-8 italic">
+                    「為了不讓傳統藝術消失，我們決定用更可愛、更活潑的方式讓大家認識布袋戲。」
+                </p>
+                <p class="text-lg text-gray-600 mb-8">
+                    我們與青年學子合作，開發了「有聲對話繪本」，並設計了 Q 版的角色形象，讓原本莊嚴的廟口文化，變成了親近大眾的數位藝術。
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="p-6 border-2 border-dashed border-red-200 rounded-3xl">
+                        <h5 class="font-bold text-red-600 mb-2">Q版形象</h5>
+                        <p class="text-sm">重新詮釋經典角色，讓形象更親民。</p>
+                    </div>
+                    <div class="p-6 border-2 border-dashed border-red-200 rounded-3xl">
+                        <h5 class="font-bold text-red-600 mb-2">數位教材</h5>
+                        <p class="text-sm">利用有聲書與網頁，打破時空限制。</p>
+                    </div>
+                    <div class="p-6 border-2 border-dashed border-red-200 rounded-3xl">
+                        <h5 class="font-bold text-red-600 mb-2">校園推廣</h5>
+                        <p class="text-sm">走入校園，讓文化種子向下扎根。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 角色牆 (使用上傳圖片) -->
+    <section id="roles" class="py-24">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="text-4xl font-bold text-red-700 mb-4 cute-font">泰興樂 Q 版靈魂人物</h3>
+            <p class="text-gray-500 mb-16 font-bold">我們繪製的角色，正代表著劇團傳承的精神！</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 max-w-5xl mx-auto">
+                <div class="info-card p-10 group">
+                    <div class="role-img-frame shadow-inner group-hover:scale-105 transition">
+                        <img src="右上舉起.jpg" alt="泰興樂角色-生">
+                    </div>
+                    <h4 class="text-2xl font-bold text-red-600 mb-3 cute-font">英姿颯爽：生</h4>
+                    <p class="text-gray-500 font-medium">代表劇團中剛正直率的角色，舉起右手，象徵邁向新的藝術里程碑。</p>
+                </div>
+
+                <div class="info-card p-10 group">
+                    <div class="role-img-frame shadow-inner group-hover:scale-105 transition">
+                        <img src="左手舉起.jpg" alt="泰興樂角色-旦">
+                    </div>
+                    <h4 class="text-2xl font-bold text-pink-600 mb-3 cute-font">優雅溫婉：旦</h4>
+                    <p class="text-gray-500 font-medium">代表劇團中細膩柔情的一面，左手微舉，展現出布袋戲精緻的肢體美學。</p>
+                </div>
+
+                <div class="info-card p-10 group flex flex-col justify-center items-center">
+                    <div class="text-6xl mb-4">👻</div>
+                    <h4 class="text-2xl font-bold text-blue-600 mb-3 cute-font">謝范將軍</h4>
+                    <p class="text-gray-500 font-medium">繪本中的關鍵導覽角色！帶領大家穿越古今，認識泰興樂的點滴。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 泰興樂專屬測驗 -->
+    <section id="quiz" class="container mx-auto py-24 px-6">
+        <div class="max-w-4xl mx-auto quiz-box p-12 text-center">
+            <div id="quiz-intro">
+                <h3 class="text-4xl font-bold text-red-700 mb-6 cute-font">泰興樂文化挑戰賽</h3>
+                <p class="text-xl text-gray-600 mb-10">看過繪本與資料的你，能拿到滿分嗎？</p>
+                <button onclick="startQuiz()" class="btn-primary text-xl shadow-lg">
+                    開始挑戰
+                </button>
+            </div>
+
+            <div id="quiz-content" class="hidden text-left">
+                <div id="question-area" class="animate__animated animate__fadeIn">
+                    <span id="progress-tag" class="inline-block bg-red-100 text-red-700 px-4 py-1 rounded-full text-sm font-bold mb-6">題目 1 / 3</span>
+                    <h4 id="q-text" class="text-2xl font-bold mb-8">載入中...</h4>
+                    <div id="options" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+                <div id="feedback" class="mt-8 p-6 rounded-3xl hidden font-bold text-center animate__animated animate__bounceIn"></div>
+                <div class="mt-8 text-right">
+                    <button id="next-btn" onclick="nextQ()" class="hidden bg-black text-white px-8 py-3 rounded-full font-bold">下一題 →</button>
+                </div>
+            </div>
+
+            <div id="quiz-result" class="hidden">
+                <h3 class="text-4xl font-bold text-red-700 mb-6 cute-font">挑戰完成！</h3>
+                <p id="final-score" class="text-3xl font-bold mb-4 text-gray-700"></p>
+                
+                <!-- 新增的心得回饋區塊 -->
+                <div id="feedback-form-container" class="mt-6 mb-10 bg-red-50 p-8 rounded-[40px] border-2 border-red-100 text-left animate__animated animate__fadeInUp">
+                    <h4 class="text-2xl font-bold text-red-700 mb-6 cute-font text-center">💌 分享你的學習心得給我們吧！</h4>
+                    <input type="text" id="fb-name" placeholder="你的暱稱 (選填)" class="w-full mb-4 p-4 rounded-2xl border-2 border-white focus:border-red-400 outline-none shadow-sm font-bold text-gray-600">
+                    <textarea id="fb-message" rows="3" placeholder="你最喜歡哪一個角色呢？或是對泰興樂有什麼想說的話？" class="w-full mb-6 p-4 rounded-2xl border-2 border-white focus:border-red-400 outline-none resize-none shadow-sm font-bold text-gray-600"></textarea>
+                    <button onclick="submitFeedback()" id="fb-submit-btn" class="w-full bg-yellow-400 text-red-900 px-6 py-4 rounded-full font-bold text-lg hover:bg-yellow-300 transition shadow-md">
+                        送出心得 🚀
+                    </button>
+                </div>
+
+                <button onclick="location.reload()" class="btn-primary">再玩一次</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-red-900 text-white py-16 text-center">
+        <div class="container mx-auto px-6">
+            <h2 class="title-font text-4xl mb-6">泰興樂掌中藝術團 × 數位推廣計畫</h2>
+            <p class="opacity-70 mb-8 max-w-xl mx-auto font-bold">
+                這是一個關於傳統、傳承與創新的故事。讓我們繼續用雙手，舞動出更精彩的未來。
+            </p>
+            <div class="h-px bg-red-700 w-full mb-8"></div>
+            <p class="text-sm opacity-50">© 2024 泰興樂掌中藝術團 | 桃園龜山文化合作專案</p>
+        </div>
+    </footer>
+
+    <script>
+        // 初始化 EmailJS (請務必替換成你自己的 Public Key)
+        (function(){
+            emailjs.init("V8zY2hnfCS3yK5Swl");
+        })();
+
+        const txlQuiz = [
+            {
+                q: "泰興樂掌中藝術團位在哪個地區？",
+                o: ["台北市萬華", "桃園市龜山", "雲林縣虎尾", "宜蘭市"],
+                a: 1,
+                f: "沒錯！泰興樂是桃園龜山的重要在地劇團。"
+            },
+            {
+                q: "專案繪本「布可思議」中使用哪一組Q版人物來導覽？",
+                o: ["生旦角色", "西遊記角色", "七爺八爺", "三國英雄"],
+                a: 2,
+                f: "正確！繪本利用Q版的謝范將軍(七爺八爺)帶領讀者認識文化。"
+            },
+            {
+                q: "泰興樂年輕化專案的主要目標是什麼？",
+                o: ["增加演出費", "研發自動偶", "讓更多年輕人愛上傳統戲", "開咖啡廳"],
+                a: 2,
+                f: "對的！傳承與年輕化是劇團最重要的願景。"
+            }
+        ];
+
+        let idx = 0;
+        let score = 0;
+
+        function startQuiz() {
+            document.getElementById('quiz-intro').classList.add('hidden');
+            document.getElementById('quiz-content').classList.remove('hidden');
+            showQ();
+        }
+
+        function showQ() {
+            const data = txlQuiz[idx];
+            document.getElementById('progress-tag').innerText = `題目 ${idx+1} / ${txlQuiz.length}`;
+            document.getElementById('q-text').innerText = data.q;
+            const optBox = document.getElementById('options');
+            optBox.innerHTML = '';
+            data.o.forEach((opt, i) => {
+                const b = document.createElement('button');
+                b.className = "p-5 border-2 border-gray-200 rounded-3xl text-left hover:border-red-400 hover:bg-red-50 transition font-bold";
+                b.innerText = opt;
+                b.onclick = () => check(i);
+                optBox.appendChild(b);
+            });
+            document.getElementById('feedback').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+        }
+
+        function check(si) {
+            const data = txlQuiz[idx];
+            const fb = document.getElementById('feedback');
+            fb.classList.remove('hidden');
+            
+            if(si === data.a) {
+                score++;
+                fb.innerText = "🌟 " + data.f;
+                fb.className = "mt-8 p-6 rounded-3xl block text-center font-bold bg-green-100 text-green-700";
+                confetti({ particleCount: 50, spread: 60 });
+            } else {
+                fb.innerText = "💡 哎呀！正確答案是 " + data.o[data.a];
+                fb.className = "mt-8 p-6 rounded-3xl block text-center font-bold bg-yellow-100 text-yellow-700";
+            }
+            
+            Array.from(document.getElementById('options').children).forEach(b => b.disabled = true);
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function nextQ() {
+            idx++;
+            if(idx < txlQuiz.length) showQ();
+            else finish();
+        }
+
+        function finish() {
+            document.getElementById('quiz-content').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            document.getElementById('final-score').innerText = `你的得分： ${score} / ${txlQuiz.length}`;
+            if(score === txlQuiz.length) confetti({ particleCount: 150 });
+        }
+
+        // 新增 EmailJS 寄信邏輯
+        function submitFeedback() {
+            const name = document.getElementById('fb-name').value;
+            const message = document.getElementById('fb-message').value;
+            const btn = document.getElementById('fb-submit-btn');
+
+            if(!message.trim()) {
+                alert('請填寫一些心得喔！這樣我們才能收到你的心意 💖');
+                return;
+            }
+
+            btn.innerText = "發送中... 🕊️";
+            btn.disabled = true;
+            btn.classList.add('opacity-70');
+
+            // 準備傳送給 EmailJS 的變數
+            const templateParams = {
+                from_name: name || '無名小粉絲',
+                message: message,
+                score: score, // 把測驗分數一起寄過去
+                total: txlQuiz.length
+            };
+
+            // 寄送動作：請將 'YOUR_SERVICE_ID' 與 'YOUR_TEMPLATE_ID' 替換為你的 EmailJS 參數
+            emailjs.send('service_nh0l8k8', 'template_ks2lh1i', templateParams)
+                .then(function(response) {
+                    console.log('SUCCESS!', response.status, response.text);
+                    btn.innerText = "送出成功！謝謝你的回饋 ❤️";
+                    btn.classList.remove('bg-yellow-400', 'text-red-900', 'hover:bg-yellow-300', 'opacity-70');
+                    btn.classList.add('bg-green-500', 'text-white');
+                }, function(error) {
+                    console.log('FAILED...', error);
+                    btn.innerText = "送出失敗，請檢查設定或稍後再試 😢";
+                    btn.classList.remove('opacity-70');
+                    btn.disabled = false;
+                });
+        }
+    </script>
+</body>
+</html>
